@@ -1,3 +1,4 @@
+
 from collections import deque
 
 def dfs_vis(graph, v, vis, par, res):
@@ -14,7 +15,7 @@ def dfs(graph, start):
     n = len(graph)
 
     if start < 0 or start >= n:
-        raise ValueError("Неверный номер начальной вершины")
+        raise ValueError("Invalid start vertex")
 
     vis = [False] * n
     par = [-1] * n
@@ -24,11 +25,12 @@ def dfs(graph, start):
 
     return res, par
 
+
 def bfs(graph, start):
     n = len(graph)
 
     if start < 0 or start >= n:
-        raise ValueError("Неверный номер начальной вершины")
+        raise ValueError("Invalid start vertex")
 
     vis = [False] * n
     par = [-1] * n
@@ -54,11 +56,12 @@ def bfs(graph, start):
 
     return res, dis, par
 
+
 def shortest_path_bfs(graph, start, finish):
     n = len(graph)
 
     if start < 0 or start >= n or finish < 0 or finish >= n:
-        raise ValueError("Неверный номер вершины")
+        raise ValueError("Invalid vertex")
 
     vis = [False] * n
     par = [-1] * n
@@ -93,40 +96,6 @@ def shortest_path_bfs(graph, start, finish):
 
     return path, len(path) - 1
 
-def dijkstra(graph, start, finish):
-    n = len(graph)
-
-    dist = [float("inf")] * n
-    vis = [False] * n
-    par = [-1] * n
-
-    dist[start] = 0
-
-    for _ in range(n):
-        v = -1
-
-        for i in range(n):
-            if vis[i] == False and dist[i] != float("inf"):
-                if v == -1 or dist[i] < dist[v]:
-                    v = i
-
-        if v == -1:
-            break
-
-        vis[v] = True
-
-        for i in range(n):
-            if graph[v][i] == 1 and vis[i] == False:
-                new_dist = dist[v] + 1
-
-                if new_dist < dist[i]:
-                    dist[i] = new_dist
-                    par[i] = v
-
-    if dist[finish] == float("inf"):
-        return -1
-
-    return dist[finish]
 
 graph = [
     [0, 1, 0, 1, 1, 0, 0, 0],
@@ -139,28 +108,28 @@ graph = [
     [0, 0, 0, 0, 0, 1, 1, 0]
 ]
 
-print("DFS от вершины 0:")
+print("DFS from vertex 0:")
 print(dfs(graph, 0)[0])
 
-print("DFS от вершины 4:")
+print("DFS from vertex 4:")
 print(dfs(graph, 4)[0])
 
 print()
-print("BFS от вершины 0:")
+
+print("BFS from vertex 0:")
 print(bfs(graph, 0)[0])
 
-print("BFS от вершины 4:")
+print("BFS from vertex 4:")
 print(bfs(graph, 4)[0])
 
 print()
+
 pairs = [(0, 7), (1, 5), (2, 4)]
 
 for start, finish in pairs:
     path, edges = shortest_path_bfs(graph, start, finish)
-    dijkstra_dist = dijkstra(graph, start, finish)
 
-    print("Пара вершин:", (start, finish))
-    print("Маршрут BFS:", path)
-    print("Количество ребер:", edges)
-    print("Расстояние Дейкстры:", dijkstra_dist)
+    print("Vertex pair:", (start, finish))
+    print("Shortest path:", path)
+    print("Number of edges:", edges)
     print()
